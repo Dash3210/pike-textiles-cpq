@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0.0",
+  "currency": "GBP",
+  "currency_symbol": "£",
+  "disclaimer": "All material prices, worker/machine hourly rates, setup times, lead times, and shipping rates are realistic illustrative estimates for demonstration purposes.",
+  "vat_rate_pct": 20.0,
+  "materials": {
+    "woven_wool": {
+      "name": "Woven Wool",
+      "category": "Natural Heritage",
+      "composition": "100% British Pure New Wool",
+      "gsm": 420,
+      "swatch_unit_cost_gbp": 1.65,
+      "handling_complexity": 1.15,
+      "cutting_seconds_per_swatch": 14.0,
+      "mounting_seconds_per_swatch": 18.0,
+      "weight_grams_per_standard_swatch": 7.5,
+      "palette_hex": ["#6B5B4D", "#8C7A6B", "#3F4E4F", "#A27B5C", "#C5B4A0", "#4A3B32", "#7D8C7D", "#B89B72", "#52463E", "#9E8D7B", "#36454F", "#D6CFC2"]
+    },
+    "velvet": {
+      "name": "Plush Velvet",
+      "category": "Luxury Pile",
+      "composition": "85% Cotton / 15% Polyester Pile",
+      "gsm": 460,
+      "swatch_unit_cost_gbp": 2.10,
+      "handling_complexity": 1.35,
+      "cutting_seconds_per_swatch": 18.0,
+      "mounting_seconds_per_swatch": 24.0,
+      "weight_grams_per_standard_swatch": 8.4,
+      "palette_hex": ["#2C4A3E", "#7B2D3A", "#1F3A52", "#B5835A", "#4A3F55", "#9C6644", "#2E3A40", "#C49A6C", "#5E3A42", "#3A5A5E", "#6B4E3D", "#8B6F5C"]
+    },
+    "linen_blend": {
+      "name": "Linen Blend",
+      "category": "Breathable Weave",
+      "composition": "60% European Flax Linen / 40% Cotton",
+      "gsm": 310,
+      "swatch_unit_cost_gbp": 1.35,
+      "handling_complexity": 1.10,
+      "cutting_seconds_per_swatch": 12.0,
+      "mounting_seconds_per_swatch": 16.0,
+      "weight_grams_per_standard_swatch": 5.8,
+      "palette_hex": ["#D8CFC2", "#C2B6A3", "#A99F91", "#8E9B90", "#B7A694", "#E5DFD5", "#7C867B", "#C9B9A6", "#9F8F7D", "#B2A89C", "#D0C6B8", "#84796B"]
+    },
+    "performance_chenille": {
+      "name": "Performance Chenille",
+      "category": "High-Durability Contract",
+      "composition": "100% Stain-Resistant Polyester Chenille",
+      "gsm": 480,
+      "swatch_unit_cost_gbp": 1.50,
+      "handling_complexity": 1.20,
+      "cutting_seconds_per_swatch": 15.0,
+      "mounting_seconds_per_swatch": 19.0,
+      "weight_grams_per_standard_swatch": 8.8,
+      "palette_hex": ["#5C6670", "#8A7E72", "#3D5A6C", "#9E7B62", "#6E7A6E", "#4D4D4F", "#B0A292", "#7C6458", "#2F4858", "#A39887", "#695E53", "#8E9499"]
+    },
+    "recycled_polyester": {
+      "name": "Recycled Polyester",
+      "category": "Eco Sustainable",
+      "composition": "100% Post-Consumer rPET Weave",
+      "gsm": 290,
+      "swatch_unit_cost_gbp": 0.95,
+      "handling_complexity": 1.00,
+      "cutting_seconds_per_swatch": 10.0,
+      "mounting_seconds_per_swatch": 14.0,
+      "weight_grams_per_standard_swatch": 5.2,
+      "palette_hex": ["#7E8D85", "#A2B0A6", "#5D6E6B", "#C5C8BE", "#8F8A7E", "#4A5A58", "#B5B2A6", "#6D7C78", "#9AA39C", "#78756E", "#526360", "#D1D3CA"]
+    },
+    "leatherette": {
+      "name": "Contract Leatherette",
+      "category": "Coated Upholstery",
+      "composition": "PU Coated Backing (CRiB 5 Ready)",
+      "gsm": 540,
+      "swatch_unit_cost_gbp": 1.85,
+      "handling_complexity": 1.30,
+      "cutting_seconds_per_swatch": 16.0,
+      "mounting_seconds_per_swatch": 22.0,
+      "weight_grams_per_standard_swatch": 10.2,
+      "palette_hex": ["#4E3629", "#7C4D34", "#2B2625", "#A3724C", "#5E5148", "#3B2F2F", "#8E6345", "#1F1D1C", "#6E4B3A", "#B58D6B", "#4A433E", "#96745A"]
+    }
+  },
+  "swatch_sizes": {
+    "standard": {
+      "label": "Standard (100 × 150 mm)",
+      "area_multiplier": 1.0,
+      "weight_multiplier": 1.0
+    },
+    "large": {
+      "label": "Large (150 × 200 mm)",
+      "area_multiplier": 1.85,
+      "weight_multiplier": 1.85
+    }
+  },
+  "bindings": {
+    "ring_bound": {
+      "label": "Ring-Bound Studio Binder",
+      "unit_material_cost_gbp": 3.80,
+      "binding_seconds_per_book": 95.0,
+      "machine_setup_minutes": 15.0,
+      "machine_seconds_per_book": 25.0,
+      "base_weight_grams": 220.0
+    },
+    "waterfall": {
+      "label": "Waterfall Hanger Card",
+      "unit_material_cost_gbp": 2.10,
+      "binding_seconds_per_book": 65.0,
+      "machine_setup_minutes": 10.0,
+      "machine_seconds_per_book": 18.0,
+      "base_weight_grams": 140.0
+    },
+    "hardback": {
+      "label": "Hardback Architectural Book",
+      "unit_material_cost_gbp": 6.40,
+      "binding_seconds_per_book": 140.0,
+      "machine_setup_minutes": 25.0,
+      "machine_seconds_per_book": 40.0,
+      "base_weight_grams": 380.0
+    }
+  },
+  "additional_requirements": {
+    "custom_cover_embossing": {
+      "label": "Custom Cover Foil Embossing",
+      "setup_cost_gbp": 45.00,
+      "unit_cost_gbp": 1.25,
+      "machine_setup_minutes": 20.0,
+      "machine_seconds_per_book": 18.0,
+      "worker_seconds_per_book": 10.0,
+      "complexity_weight": 0.08
+    },
+    "fr_certification_label": {
+      "label": "BS 5852 Fire-Retardancy (FR) Label",
+      "setup_cost_gbp": 15.00,
+      "unit_cost_gbp": 0.45,
+      "machine_setup_minutes": 0.0,
+      "machine_seconds_per_book": 0.0,
+      "worker_seconds_per_book": 20.0,
+      "complexity_weight": 0.05
+    },
+    "bespoke_backing_cards": {
+      "label": "Bespoke Branded Backing Cards",
+      "setup_cost_gbp": 35.00,
+      "unit_cost_gbp": 0.85,
+      "machine_setup_minutes": 10.0,
+      "machine_seconds_per_book": 8.0,
+      "worker_seconds_per_swatch": 6.0,
+      "complexity_weight": 0.06
+    }
+  },
+  "labour_rates": {
+    "worker_hourly_rate_gbp": 24.50,
+    "cutting_setup_minutes_base": 15.0,
+    "cutting_setup_minutes_per_distinct_material": 6.0,
+    "mounting_setup_minutes_base": 10.0,
+    "qa_setup_minutes": 10.0,
+    "qa_seconds_per_book": 45.0
+  },
+  "machine_rates": {
+    "cutting_machine_hourly_rate_gbp": 38.00,
+    "cutting_machine_setup_minutes_base": 12.0,
+    "cutting_machine_seconds_per_swatch": 4.5,
+    "binding_embossing_machine_hourly_rate_gbp": 44.00
+  },
+  "complexity_model": {
+    "base_factor": 1.0,
+    "per_distinct_material_above_one": 0.04,
+    "colour_variety_free_threshold": 4,
+    "per_colour_above_threshold": 0.015,
+    "heavyweight_material_surcharge": 0.03,
+    "max_complexity_factor": 1.75
+  },
+  "volume_discount_tiers": [
+    {
+      "min_qty": 1,
+      "max_qty": 24,
+      "discount_pct": 0.0,
+      "label": "Small Batch (1–24)"
+    },
+    {
+      "min_qty": 25,
+      "max_qty": 99,
+      "discount_pct": 6.0,
+      "label": "Studio Run (25–99)"
+    },
+    {
+      "min_qty": 100,
+      "max_qty": 249,
+      "discount_pct": 12.0,
+      "label": "Trade Volume (100–249)"
+    },
+    {
+      "min_qty": 250,
+      "max_qty": 999,
+      "discount_pct": 18.0,
+      "label": "Contract Volume (250–999)"
+    },
+    {
+      "min_qty": 1000,
+      "max_qty": 100000,
+      "discount_pct": 24.0,
+      "label": "Enterprise Run (1,000+)"
+    }
+  ],
+  "urgency_surcharges": {
+    "standard": {
+      "label": "Standard Lead Time",
+      "surcharge_pct": 0.0,
+      "shipping_multiplier": 1.0
+    },
+    "express": {
+      "label": "Express / Rush Production",
+      "surcharge_pct": 18.0,
+      "shipping_multiplier": 1.65
+    }
+  },
+  "shipping": {
+    "zones": {
+      "uk_mainland": {
+        "label": "UK Mainland (Tracked Courier)",
+        "base_fee_gbp": 12.00,
+        "per_kg_gbp": 0.95,
+        "free_shipping_threshold_gbp": 1500.00
+      },
+      "uk_highlands_islands": {
+        "label": "UK Highlands & Islands",
+        "base_fee_gbp": 22.00,
+        "per_kg_gbp": 1.45,
+        "free_shipping_threshold_gbp": 2500.00
+      },
+      "europe": {
+        "label": "Europe (Air Courier)",
+        "base_fee_gbp": 38.00,
+        "per_kg_gbp": 2.40,
+        "free_shipping_threshold_gbp": null
+      }
+    },
+    "packaging_weight_grams_per_carton": 450.0,
+    "books_per_carton": 20
+  }
+}

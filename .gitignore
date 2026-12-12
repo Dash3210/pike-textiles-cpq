@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+build/
+*.egg-info/
+Daksh_Shah_Pike_Textiles_KTP_CPQ.zip

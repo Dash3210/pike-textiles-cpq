@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pike Textiles — Upholstery Sample Book CPQ</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">PT</div>
+        <div>
+          <h1 class="brand-title">Pike Textiles</h1>
+          <p class="brand-subtitle">Upholstery Sample Book CPQ &middot; Digital Decision Support</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Application Views">
+        <button class="nav-tab active" data-tab="configurator" role="tab" aria-selected="true">
+          1. Configurator &amp; Quote
+        </button>
+        <button class="nav-tab" data-tab="printable" role="tab" aria-selected="false">
+          2. Customer Quote Sheet
+        </button>
+        <button class="nav-tab" data-tab="sandbox" role="tab" aria-selected="false">
+          3. Rules &amp; Costing Sandbox
+        </button>
+      </nav>
+
+      <div class="topbar-meta">
+        <span id="sandbox-pill" class="pill pill-sandbox hidden">Sandbox Override Active</span>
+        <span id="schema-pill" class="pill pill-muted">Loading config&hellip;</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ================================================================= -->
+    <!-- TAB 1: DESIGNER CONFIGURATOR & LIVE QUOTE                         -->
+    <!-- ================================================================= -->
+    <section id="tab-configurator" class="tab-panel active">
+      <div class="studio-grid">
+        <!-- LEFT COLUMN: INPUTS -->
+        <div class="config-column no-print">
+          <!-- Order Context & Presets -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Order Brief &amp; Presets</h2>
+                <p class="muted">Configure a bespoke upholstery swatch book for a furniture suite.</p>
+              </div>
+              <div class="preset-group">
+                <button type="button" class="btn btn-ghost btn-sm" id="preset-suite">3-Piece Suite</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="preset-express">Luxury Express</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="preset-contract">Contract 300</button>
+              </div>
+            </div>
+            <div class="form-row two-col">
+              <label class="field">
+                <span>Customer Name</span>
+                <input type="text" id="customer-name" value="Suffolk Interiors Ltd" maxlength="120" />
+              </label>
+              <label class="field">
+                <span>Project Reference</span>
+                <input type="text" id="project-ref" value="Three-Piece Suite Sample Book" maxlength="160" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Materials & Colourways -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>1. Upholstery Materials &amp; Colourways</h2>
+                <p class="muted">Select fabrics and specify the number of colour swatches per fabric.</p>
+              </div>
+              <div class="swatch-counter-badge" id="swatch-capacity-badge">0 / 24 swatches</div>
+            </div>
+            <div id="materials-grid" class="materials-grid">
+              <!-- Populated dynamically from /api/meta -->
+            </div>
+          </div>
+
+          <!-- Volume, Size, Binding & Schedule -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>2. Book Format, Quantity &amp; Delivery Date</h2>
+                <p class="muted">Economies of scale and production lead times are governed by externalized config.</p>
+              </div>
+            </div>
+
+            <div class="form-row two-col">
+              <div class="field">
+                <label for="book-quantity">Number of Sample Books</label>
+                <input type="number" id="book-quantity" value="25" min="1" max="2500" />
+                <div class="quick-chips" id="qty-chips">
+                  <button type="button" class="chip" data-qty="10">10</button>
+                  <button type="button" class="chip" data-qty="25">25</button>
+                  <button type="button" class="chip" data-qty="100">100</button>
+                  <button type="button" class="chip" data-qty="250">250</button>
+                  <button type="button" class="chip" data-qty="500">500</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="required-date">Date Required</label>
+                <input type="date" id="required-date" />
+                <div class="field-hint" id="lead-time-hint">Calculating working days&hellip;</div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Swatch Dimensions</span>
+              <div id="swatch-sizes-container" class="radio-cards two-col"></div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Binding Construction</span>
+              <div id="bindings-container" class="radio-cards three-col"></div>
+            </div>
+          </div>
+
+          <!-- Additional Requirements -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>3. Finishing &amp; Compliance Requirements</h2>
+                <p class="muted">Optional branding, regulatory labelling, and bespoke mounting cards.</p>
+              </div>
+            </div>
+            <div id="extras-container" class="extras-list"></div>
+          </div>
+
+          <!-- Commercial Terms -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>4. Commercial Margin, Shipping &amp; VAT</h2>
+                <p class="muted">Margin guardrails are enforced by <code>rules.json</code>; shipping &amp; VAT by <code>costing_data.json</code>.</p>
+              </div>
+            </div>
+
+            <div class="form-row two-col">
+              <div class="field">
+                <div class="label-inline">
+                  <label for="margin-range">Target Margin (%)</label>
+                  <strong id="margin-value-label">35.0%</strong>
+                </div>
+                <input type="range" id="margin-range" min="10" max="80" step="0.5" value="35" />
+                <div class="field-hint" id="margin-guardrail-hint"></div>
+              </div>
+
+              <div class="field">
+                <label for="shipping-zone">Delivery Zone</label>
+                <select id="shipping-zone"></select>
+                <label class="checkbox-inline" style="margin-top: 10px;">
+                  <input type="checkbox" id="include-vat" checked />
+                  <span id="vat-toggle-label">Include UK VAT (20%)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: VISUAL PREVIEW, VALIDATION & ITEMIZED QUOTE -->
+        <aside class="summary-column">
+          <!-- Live Swatch Book Visual Preview -->
+          <div class="card preview-card">
+            <div class="card-header compact">
+              <div>
+                <h2>Live Swatch Book Preview</h2>
+                <p class="muted" id="preview-caption">Ring-Bound Studio Binder &middot; Standard</p>
+              </div>
+              <span class="pill pill-forest" id="preview-urgency-pill">Standard Lead Time</span>
+            </div>
+
+            <div id="swatch-book-visual" class="swatch-book-stage">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+
+            <div class="capacity-meter">
+              <div class="capacity-meter-header">
+                <span>Book Swatch Capacity</span>
+                <span id="capacity-meter-text">0 / 24</span>
+              </div>
+              <div class="capacity-bar-track">
+                <div id="capacity-bar-fill" class="capacity-bar-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Validation & Guardrails Banner -->
+          <div id="validation-panel" class="validation-panel"></div>
+
+          <!-- Customer Quote Summary Hero -->
+          <div class="card quote-hero-card" id="quote-hero-card">
+            <div class="quote-hero-top">
+              <div>
+                <span class="eyebrow">Proposed Customer Quote</span>
+                <div class="quote-total-figure" id="quote-total-inc-vat">&mdash;</div>
+                <div class="quote-sub-figure" id="quote-sub-line">Ex VAT: &mdash; &middot; Per book: &mdash;</div>
+              </div>
+              <div class="quote-hero-actions no-print">
+                <button type="button" class="btn btn-primary" id="btn-open-printable">
+                  Printable Quote
+                </button>
+              </div>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi">
+                <span class="kpi-label">Base Cost</span>
+                <strong id="kpi-base-cost">&mdash;</strong>
+              </div>
+              <div class="kpi">
+                <span class="kpi-label">Margin</span>
+                <strong id="kpi-margin">&mdash;</strong>
+              </div>
+              <div class="kpi">
+                <span class="kpi-label">Shipping</span>
+                <strong id="kpi-shipping">&mdash;</strong>
+              </div>
+              <div class="kpi">
+                <span class="kpi-label">Complexity</span>
+                <strong id="kpi-complexity">&mdash;</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Itemized Cost Breakdown -->
+          <div class="card" id="breakdown-card">
+            <div class="card-header compact">
+              <div>
+                <h2>Itemized Order Cost Breakdown</h2>
+                <p class="muted">100% server-calculated from externalized <code>costing_data.json</code></p>
+              </div>
+            </div>
+            <div id="breakdown-content" class="breakdown-content">
+              <p class="muted">Configure materials to view itemized cost breakdown.</p>
+            </div>
+          </div>
+
+          <div class="disclaimer-box" id="disclaimer-box">
+            All material prices, worker/machine hourly rates, setup times, and lead times are realistic illustrative estimates.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 2: PRINTABLE CUSTOMER QUOTE SHEET                             -->
+    <!-- ================================================================= -->
+    <section id="tab-printable" class="tab-panel">
+      <div class="printable-toolbar no-print">
+        <div>
+          <h2>Formal Customer Quotation Sheet</h2>
+          <p class="muted">Ready to print or save as PDF for customer sign-off.</p>
+        </div>
+        <div class="toolbar-actions">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="print-include-internal" />
+            <span>Include Internal Cost &amp; Margin Analysis</span>
+          </label>
+          <button type="button" class="btn btn-primary" id="btn-print-quote">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <article class="quote-sheet" id="printable-sheet">
+        <p class="muted">Generating quotation sheet&hellip;</p>
+      </article>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 3: LIVE RULES & COSTING DATA SANDBOX                          -->
+    <!-- ================================================================= -->
+    <section id="tab-sandbox" class="tab-panel no-print">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Rules &amp; Costing Data Sandbox</h2>
+            <p class="muted">
+              Demonstrates strict architectural separation: modify any business rule or costing rate below and click
+              <strong>Apply Live Override</strong>. Validation errors and quote pricing update immediately with zero code changes.
+            </p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-ghost" id="btn-sandbox-reset">Reset to Defaults</button>
+            <button type="button" class="btn btn-primary" id="btn-sandbox-apply">Apply Live Override</button>
+          </div>
+        </div>
+
+        <div class="sandbox-quick-bar">
+          <span class="field-label" style="margin-bottom: 0;">Quick Demo Overrides:</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="quick-wool-price">
+            Woven Wool £1.65 &rarr; £3.20
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="quick-max-swatches">
+            Ring-Bound Max Swatches 24 &rarr; 10
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="quick-worker-rate">
+            Worker Rate £24.50 &rarr; £32.00/hr
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="quick-min-margin">
+            Min Margin Floor 15% &rarr; 28%
+          </button>
+        </div>
+
+        <div id="sandbox-status" class="sandbox-status hidden"></div>
+
+        <div class="sandbox-editors two-col">
+          <div class="editor-pane">
+            <div class="editor-header">
+              <strong>config/rules.json</strong>
+              <span class="pill pill-muted">Business Rules Only</span>
+            </div>
+            <textarea id="rules-json-editor" spellcheck="false"></textarea>
+          </div>
+
+          <div class="editor-pane">
+            <div class="editor-header">
+              <strong>config/costing_data.json</strong>
+              <span class="pill pill-muted">Costing &amp; Pricing Only</span>
+            </div>
+            <textarea id="costing-json-editor" spellcheck="false"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

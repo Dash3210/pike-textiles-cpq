@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "title": "Pike Textiles CPQ Business & Configuration Rules",
+    "disclaimer": "Illustrative business rules and production guardrails prepared for the University of Suffolk × Pike Textiles KTP Technical Assessment.",
+    "effective_date": "2026-01-01"
+  },
+  "book_quantity": {
+    "min_books": 1,
+    "max_books": 2500,
+    "high_volume_approval_threshold": 500
+  },
+  "swatch_limits": {
+    "min_swatches_per_book": 1,
+    "max_distinct_materials": 6,
+    "min_colours_per_material": 1,
+    "max_colours_per_material": 16
+  },
+  "binding_rules": {
+    "ring_bound": {
+      "label": "Ring-Bound Studio Binder",
+      "max_swatches": 24,
+      "allowed_swatch_sizes": ["standard", "large"],
+      "disallowed_materials": [],
+      "supports_cover_embossing": true
+    },
+    "waterfall": {
+      "label": "Waterfall Hanger Card",
+      "max_swatches": 36,
+      "allowed_swatch_sizes": ["standard", "large"],
+      "disallowed_materials": ["leatherette"],
+      "supports_cover_embossing": false
+    },
+    "hardback": {
+      "label": "Hardback Architectural Book",
+      "max_swatches": 24,
+      "allowed_swatch_sizes": ["standard", "large"],
+      "disallowed_materials": [],
+      "supports_cover_embossing": true
+    }
+  },
+  "material_rules": {
+    "woven_wool": {
+      "heavyweight": true,
+      "recommended_for_three_piece_suite": true
+    },
+    "velvet": {
+      "heavyweight": true,
+      "recommended_for_three_piece_suite": true
+    },
+    "linen_blend": {
+      "heavyweight": false,
+      "recommended_for_three_piece_suite": true
+    },
+    "performance_chenille": {
+      "heavyweight": true,
+      "recommended_for_three_piece_suite": true
+    },
+    "recycled_polyester": {
+      "heavyweight": false,
+      "recommended_for_three_piece_suite": true
+    },
+    "leatherette": {
+      "heavyweight": true,
+      "recommended_for_three_piece_suite": true
+    }
+  },
+  "lead_time_rules": {
+    "standard_min_working_days": 10,
+    "express_min_working_days": 5,
+    "impossible_min_working_days": 3,
+    "extra_working_days_for_embossing": 2,
+    "extra_working_days_for_fr_certification": 1,
+    "high_volume_lead_time_threshold": 250,
+    "extra_working_days_high_volume": 3
+  },
+  "margin_guardrails": {
+    "min_margin_pct": 15.0,
+    "manager_approval_below_pct": 25.0,
+    "default_margin_pct": 35.0,
+    "max_margin_pct": 75.0
+  },
+  "suite_presets": {
+    "three_piece_suite": {
+      "label": "Three-Piece Upholstery Suite",
+      "recommended_min_swatches": 6,
+      "description": "Balanced swatch selection for a three-seat sofa and two matching armchairs (primary body, accent cushions, and piping/trim)."
+    }
+  }
+}

@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="760" fill="#f6f1e8"/>
+
+  <!-- Header -->
+  <text x="36" y="44" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#1f2421">Pike Textiles CPQ — Annotated UI Wireframes (3 Core Views)</text>
+  <text x="36" y="66" font-size="13.5" fill="#545b56">Warm editorial textile-studio interface · Zero hardcoded pricing or rules · Sticky visual swatch book preview · Printable PDF · Live Sandbox</text>
+
+  <!-- ================================================================= -->
+  <!-- PANEL 1: DESIGNER CONFIGURATOR + LIVE PREVIEW                     -->
+  <!-- ================================================================= -->
+  <rect x="36" y="88" width="600" height="640" rx="12" fill="#fffdf9" stroke="#244538" stroke-width="2"/>
+  <rect x="36" y="88" width="600" height="34" rx="12" fill="#244538"/>
+  <rect x="36" y="110" width="600" height="12" fill="#244538"/>
+  <text x="52" y="110" font-size="13" font-weight="700" fill="#fffdf9">VIEW 1: Designer CPQ Configurator &amp; Live Swatch Book Preview</text>
+
+  <!-- Mini topbar -->
+  <rect x="52" y="136" width="568" height="32" rx="6" fill="#efe8dc"/>
+  <rect x="60" y="142" width="20" height="20" rx="4" fill="#244538"/>
+  <text x="88" y="156" font-size="11.5" font-weight="700" fill="#1f2421">Pike Textiles</text>
+  <rect x="215" y="141" width="102" height="22" rx="4" fill="#fffdf9"/>
+  <text x="266" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#244538">1. Configurator</text>
+  <text x="368" y="156" text-anchor="middle" font-size="10" fill="#545b56">2. Quote Sheet</text>
+  <text x="466" y="156" text-anchor="middle" font-size="10" fill="#545b56">3. Sandbox</text>
+
+  <!-- Left column inputs -->
+  <rect x="52" y="180" width="318" height="66" rx="8" fill="#fcfaf5" stroke="#ded4c3"/>
+  <text x="64" y="198" font-size="11" font-weight="700" fill="#1f2421">Order Brief &amp; Quick Presets</text>
+  <rect x="64" y="206" width="140" height="28" rx="4" fill="#fff" stroke="#c4b59d"/>
+  <text x="72" y="224" font-size="10" fill="#545b56">Suffolk Interiors Ltd</text>
+  <rect x="212" y="206" width="146" height="28" rx="4" fill="#fff" stroke="#c4b59d"/>
+  <text x="220" y="224" font-size="10" fill="#545b56">3-Piece Suite Book</text>
+
+  <rect x="52" y="256" width="318" height="176" rx="8" fill="#fcfaf5" stroke="#ded4c3"/>
+  <text x="64" y="274" font-size="11" font-weight="700" fill="#1f2421">1. Upholstery Materials &amp; Colourways</text>
+  <rect x="64" y="284" width="142" height="64" rx="6" fill="#fff" stroke="#244538" stroke-width="1.5"/>
+  <text x="72" y="300" font-size="10" font-weight="700" fill="#1f2421">Woven Wool</text>
+  <circle cx="76" cy="314" r="5" fill="#6b5b4d"/><circle cx="90" cy="314" r="5" fill="#3f4e4f"/><circle cx="104" cy="314" r="5" fill="#a27b5c"/>
+  <text x="72" y="336" font-size="9.5" fill="#244538">£1.65/sw · [ - 4 + ]</text>
+
+  <rect x="216" y="284" width="142" height="64" rx="6" fill="#fff" stroke="#244538" stroke-width="1.5"/>
+  <text x="224" y="300" font-size="10" font-weight="700" fill="#1f2421">Plush Velvet</text>
+  <circle cx="228" cy="314" r="5" fill="#2c4a3e"/><circle cx="242" cy="314" r="5" fill="#7b2d3a"/><circle cx="256" cy="314" r="5" fill="#1f3a52"/>
+  <text x="224" y="336" font-size="9.5" fill="#244538">£2.10/sw · [ - 2 + ]</text>
+
+  <rect x="64" y="356" width="142" height="64" rx="6" fill="#fff" stroke="#244538" stroke-width="1.5"/>
+  <text x="72" y="372" font-size="10" font-weight="700" fill="#1f2421">Linen Blend</text>
+  <circle cx="76" cy="386" r="5" fill="#d8cfc2"/><circle cx="90" cy="386" r="5" fill="#8e9b90"/>
+  <text x="72" y="408" font-size="9.5" fill="#244538">£1.35/sw · [ - 4 + ]</text>
+
+  <rect x="216" y="356" width="142" height="64" rx="6" fill="#fff" stroke="#ded4c3"/>
+  <text x="224" y="372" font-size="10" font-weight="700" fill="#767d77">Leatherette / Chenille</text>
+  <text x="224" y="408" font-size="9.5" fill="#767d77">[ - 0 + ]</text>
+
+  <rect x="52" y="442" width="318" height="128" rx="8" fill="#fcfaf5" stroke="#ded4c3"/>
+  <text x="64" y="460" font-size="11" font-weight="700" fill="#1f2421">2. Quantity, Date, Size &amp; Binding</text>
+  <rect x="64" y="470" width="138" height="26" rx="4" fill="#fff" stroke="#c4b59d"/>
+  <text x="72" y="487" font-size="10" fill="#1f2421">Books: 25 (Studio Run)</text>
+  <rect x="212" y="470" width="146" height="26" rx="4" fill="#fff" stroke="#c4b59d"/>
+  <text x="220" y="487" font-size="10" fill="#1f2421">Date: +14 working days</text>
+  <rect x="64" y="506" width="92" height="52" rx="5" fill="#f5f9f6" stroke="#244538" stroke-width="1.5"/>
+  <text x="110" y="528" text-anchor="middle" font-size="9.5" font-weight="700" fill="#244538">Ring-Bound</text>
+  <text x="110" y="544" text-anchor="middle" font-size="8.5" fill="#545b56">Max 24</text>
+  <rect x="164" y="506" width="92" height="52" rx="5" fill="#fff" stroke="#ded4c3"/>
+  <text x="210" y="528" text-anchor="middle" font-size="9.5" fill="#545b56">Waterfall</text>
+  <text x="210" y="544" text-anchor="middle" font-size="8.5" fill="#767d77">Max 36</text>
+  <rect x="264" y="506" width="94" height="52" rx="5" fill="#fff" stroke="#ded4c3"/>
+  <text x="311" y="528" text-anchor="middle" font-size="9.5" fill="#545b56">Hardback</text>
+  <text x="311" y="544" text-anchor="middle" font-size="8.5" fill="#767d77">Max 24</text>
+
+  <rect x="52" y="580" width="318" height="132" rx="8" fill="#fcfaf5" stroke="#ded4c3"/>
+  <text x="64" y="598" font-size="11" font-weight="700" fill="#1f2421">3–4. Extras, Margin Slider &amp; VAT Toggle</text>
+  <text x="64" y="618" font-size="10" fill="#545b56">☑ BS 5852 FR Label  ☐ Foil Embossing  ☐ Backing Cards</text>
+  <text x="64" y="644" font-size="10" font-weight="700" fill="#1f2421">Margin: 35.0%</text>
+  <rect x="64" y="652" width="290" height="8" rx="4" fill="#ded4c3"/>
+  <rect x="64" y="652" width="135" height="8" rx="4" fill="#244538"/>
+  <circle cx="199" cy="656" r="7" fill="#244538"/>
+  <text x="64" y="684" font-size="9.5" fill="#545b56">Shipping: UK Mainland · ☑ Include UK VAT (20%)</text>
+  <text x="64" y="700" font-size="9" fill="#8c5009">Guardrails from rules.json: Floor 15% · Approval &lt;25%</text>
+
+  <!-- Right sticky column -->
+  <rect x="382" y="180" width="238" height="148" rx="8" fill="#ede5d8" stroke="#c4b59d"/>
+  <text x="394" y="198" font-size="11" font-weight="700" fill="#1f2421">Live Swatch Book Preview</text>
+  <rect x="394" y="208" width="214" height="88" rx="6" fill="#fffdf9" stroke="#b5a48b"/>
+  <rect x="394" y="208" width="22" height="88" rx="4" fill="#244538"/>
+  <circle cx="405" cy="228" r="5" fill="#f6f1e8"/><circle cx="405" cy="252" r="5" fill="#f6f1e8"/><circle cx="405" cy="276" r="5" fill="#f6f1e8"/>
+  <rect x="424" y="220" width="18" height="24" rx="2" fill="#6b5b4d"/>
+  <rect x="446" y="220" width="18" height="24" rx="2" fill="#3f4e4f"/>
+  <rect x="468" y="220" width="18" height="24" rx="2" fill="#a27b5c"/>
+  <rect x="490" y="220" width="18" height="24" rx="2" fill="#2c4a3e"/>
+  <rect x="512" y="220" width="18" height="24" rx="2" fill="#7b2d3a"/>
+  <rect x="424" y="250" width="18" height="24" rx="2" fill="#d8cfc2"/>
+  <rect x="446" y="250" width="18" height="24" rx="2" fill="#8e9b90"/>
+  <text x="394" y="316" font-size="9.5" font-weight="700" fill="#244538">Capacity: 10 / 24 swatches</text>
+
+  <!-- Validation banner -->
+  <rect x="382" y="338" width="238" height="44" rx="8" fill="#e7f3ec" stroke="#b7cfc2"/>
+  <text x="394" y="357" font-size="10.5" font-weight="700" fill="#1c5439">✓ Configuration Valid</text>
+  <text x="394" y="373" font-size="9.5" fill="#1c5439">All rules.json checks passed</text>
+
+  <!-- Quote Hero -->
+  <rect x="382" y="392" width="238" height="100" rx="8" fill="#244538"/>
+  <text x="394" y="410" font-size="9.5" fill="#c8dfd4">PROPOSED CUSTOMER QUOTE</text>
+  <text x="394" y="440" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#fffdf9">£1,248.60</text>
+  <text x="394" y="458" font-size="9.5" fill="#d6e7de">Ex VAT: £1,040.50 · £49.94/book</text>
+  <text x="394" y="480" font-size="9" fill="#c8dfd4">Base · Margin · Shipping · Complexity</text>
+
+  <!-- Itemized Breakdown -->
+  <rect x="382" y="502" width="238" height="210" rx="8" fill="#fcfaf5" stroke="#ded4c3"/>
+  <text x="394" y="520" font-size="11" font-weight="700" fill="#1f2421">Itemized Cost Breakdown</text>
+  <text x="394" y="542" font-size="10" fill="#545b56">1. Materials (Net -6% vol)</text>
+  <text x="394" y="564" font-size="10" fill="#545b56">2. Complexity Factor (1.33×)</text>
+  <text x="394" y="586" font-size="10" fill="#545b56">3. Worker Time (setup + run)</text>
+  <text x="394" y="608" font-size="10" fill="#545b56">4. Machine Time (cut + bind)</text>
+  <text x="394" y="630" font-size="10" fill="#545b56">5. Margin + Shipping + VAT</text>
+  <rect x="394" y="652" width="214" height="46" rx="5" fill="#efe8dc"/>
+  <text x="404" y="670" font-size="9" font-weight="700" fill="#8c5009">Illustrative Estimates Notice</text>
+  <text x="404" y="684" font-size="8.5" fill="#545b56">100% server-calculated from JSON</text>
+
+  <!-- ================================================================= -->
+  <!-- PANEL 2: PRINTABLE CUSTOMER QUOTE SHEET                           -->
+  <!-- ================================================================= -->
+  <rect x="658" y="88" width="586" height="310" rx="12" fill="#fffdf9" stroke="#7c6d5c" stroke-width="2"/>
+  <rect x="658" y="88" width="586" height="34" rx="12" fill="#7c6d5c"/>
+  <rect x="658" y="110" width="586" height="12" fill="#7c6d5c"/>
+  <text x="674" y="110" font-size="13" font-weight="700" fill="#fffdf9">VIEW 2: Printable Customer Quotation Sheet (@media print PDF)</text>
+
+  <rect x="678" y="136" width="546" height="244" rx="8" fill="#ffffff" stroke="#ded4c3"/>
+  <text x="696" y="162" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1f2421">Pike Textiles Ltd</text>
+  <text x="1090" y="160" font-size="11" font-weight="700" fill="#244538">PT-20260601-8F3A1C</text>
+  <line x1="696" y1="172" x2="1206" y2="172" stroke="#244538" stroke-width="1.5"/>
+
+  <text x="696" y="194" font-size="10.5" font-weight="700" fill="#1f2421">Prepared For: Suffolk Interiors Ltd</text>
+  <text x="960" y="194" font-size="10.5" fill="#545b56">25 × Ring-Bound · 10 swatches/book</text>
+
+  <rect x="696" y="208" width="510" height="22" fill="#f6f1e8"/>
+  <text x="706" y="223" font-size="10" font-weight="700" fill="#545b56">Description</text>
+  <text x="1196" y="223" text-anchor="end" font-size="10" font-weight="700" fill="#545b56">Amount (GBP)</text>
+  <text x="706" y="246" font-size="10.5" fill="#1f2421">Bespoke Sample Book Production (Standard Lead Time)</text>
+  <text x="1196" y="246" text-anchor="end" font-size="10.5" fill="#1f2421">£1,012.40</text>
+  <text x="706" y="268" font-size="10.5" fill="#1f2421">Delivery — UK Mainland (Tracked Courier, 2 cartons)</text>
+  <text x="1196" y="268" text-anchor="end" font-size="10.5" fill="#1f2421">£28.10</text>
+  <line x1="696" y1="280" x2="1206" y2="280" stroke="#ded4c3"/>
+  <text x="706" y="298" font-size="11" font-weight="700" fill="#244538">Total Quotation (Inc. 20% UK VAT)</text>
+  <text x="1196" y="298" text-anchor="end" font-size="11" font-weight="700" fill="#244538">£1,248.60</text>
+
+  <rect x="696" y="316" width="260" height="26" rx="4" fill="#efe8dc"/>
+  <text x="708" y="333" font-size="10" fill="#545b56">☐ Include Internal Cost &amp; Margin Audit</text>
+  <rect x="1082" y="316" width="124" height="26" rx="5" fill="#244538"/>
+  <text x="1144" y="333" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fffdf9">Print / Save PDF</text>
+  <text x="696" y="366" font-size="9.5" fill="#767d77">Customer-safe by default: internal labour, machine &amp; margin figures remain hidden unless toggled.</text>
+
+  <!-- ================================================================= -->
+  <!-- PANEL 3: LIVE RULES & COSTING SANDBOX INSPECTOR                   -->
+  <!-- ================================================================= -->
+  <rect x="658" y="416" width="586" height="312" rx="12" fill="#fffdf9" stroke="#a86414" stroke-width="2"/>
+  <rect x="658" y="416" width="586" height="34" rx="12" fill="#a86414"/>
+  <rect x="658" y="438" width="586" height="12" fill="#a86414"/>
+  <text x="674" y="438" font-size="13" font-weight="700" fill="#fffdf9">VIEW 3: Admin Rate-Card &amp; Business Rules Sandbox Inspector</text>
+
+  <!-- Quick override bar -->
+  <rect x="678" y="464" width="546" height="34" rx="6" fill="#f6f1e8"/>
+  <text x="688" y="485" font-size="10" font-weight="700" fill="#8c5009">1-Click Demo:</text>
+  <rect x="768" y="470" width="112" height="22" rx="4" fill="#fff" stroke="#c4b59d"/>
+  <text x="824" y="485" text-anchor="middle" font-size="9.5" fill="#1f2421">Wool £1.65→£3.20</text>
+  <rect x="888" y="470" width="118" height="22" rx="4" fill="#fff" stroke="#c4b59d"/>
+  <text x="947" y="485" text-anchor="middle" font-size="9.5" fill="#1f2421">Max Swatches 24→10</text>
+  <rect x="1014" y="470" width="102" height="22" rx="4" fill="#fff" stroke="#c4b59d"/>
+  <text x="1065" y="485" text-anchor="middle" font-size="9.5" fill="#1f2421">Worker £32/hr</text>
+  <rect x="1124" y="470" width="90" height="22" rx="4" fill="#244538"/>
+  <text x="1169" y="485" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fffdf9">Apply Live</text>
+
+  <!-- Dual JSON editors -->
+  <rect x="678" y="510" width="264" height="172" rx="6" fill="#fcfaf5" stroke="#c4b59d"/>
+  <rect x="678" y="510" width="264" height="24" rx="6" fill="#efe8dc"/>
+  <text x="688" y="526" font-size="10.5" font-weight="700" fill="#1f2421">config/rules.json</text>
+  <text x="688" y="550" font-family="Consolas, monospace" font-size="10" fill="#545b56">"ring_bound": {</text>
+  <text x="688" y="566" font-family="Consolas, monospace" font-size="10" fill="#a44a3f">  "max_swatches": 24,</text>
+  <text x="688" y="582" font-family="Consolas, monospace" font-size="10" fill="#545b56">  "supports_embossing": true</text>
+  <text x="688" y="598" font-family="Consolas, monospace" font-size="10" fill="#545b56">},</text>
+  <text x="688" y="614" font-family="Consolas, monospace" font-size="10" fill="#545b56">"margin_guardrails": {</text>
+  <text x="688" y="630" font-family="Consolas, monospace" font-size="10" fill="#a44a3f">  "min_margin_pct": 15.0</text>
+  <text x="688" y="646" font-family="Consolas, monospace" font-size="10" fill="#545b56">}</text>
+
+  <rect x="960" y="510" width="264" height="172" rx="6" fill="#fcfaf5" stroke="#c4b59d"/>
+  <rect x="960" y="510" width="264" height="24" rx="6" fill="#efe8dc"/>
+  <text x="970" y="526" font-size="10.5" font-weight="700" fill="#1f2421">config/costing_data.json</text>
+  <text x="970" y="550" font-family="Consolas, monospace" font-size="10" fill="#545b56">"woven_wool": {</text>
+  <text x="970" y="566" font-family="Consolas, monospace" font-size="10" fill="#244538">  "swatch_unit_cost_gbp": 1.65,</text>
+  <text x="970" y="582" font-family="Consolas, monospace" font-size="10" fill="#545b56">  "handling_complexity": 1.15</text>
+  <text x="970" y="598" font-family="Consolas, monospace" font-size="10" fill="#545b56">},</text>
+  <text x="970" y="614" font-family="Consolas, monospace" font-size="10" fill="#545b56">"labour_rates": {</text>
+  <text x="970" y="630" font-family="Consolas, monospace" font-size="10" fill="#244538">  "worker_hourly_rate_gbp": 24.50</text>
+  <text x="970" y="646" font-family="Consolas, monospace" font-size="10" fill="#545b56">}</text>
+
+  <text x="678" y="706" font-size="10" font-weight="700" fill="#8c5009">Live proof of Separation of Concerns: edits take effect immediately on POST /api/quote without touching Python or JS.</text>
+</svg>
