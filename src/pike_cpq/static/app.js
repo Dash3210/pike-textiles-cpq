@@ -449,12 +449,12 @@
     // Sandbox indicator
     $("sandbox-pill").classList.toggle("hidden", !data.sandbox_overrides_active);
 
-    // Capacity meter & swatch badge
+    // Capacity meter & swatch badge (GPU-composited scaleX)
     $("swatch-capacity-badge").textContent = `${totalSwatches} / ${maxSwatches} swatches`;
     $("capacity-meter-text").textContent = `${totalSwatches} / ${maxSwatches} swatches per book`;
-    const pct = Math.min(100, (totalSwatches / Math.max(1, maxSwatches)) * 100);
+    const ratio = Math.min(1, totalSwatches / Math.max(1, maxSwatches));
     const fill = $("capacity-bar-fill");
-    fill.style.width = `${pct}%`;
+    fill.style.transform = `scaleX(${ratio})`;
     fill.classList.toggle("over", totalSwatches > maxSwatches);
 
     // Lead-time hint & urgency pill
@@ -465,13 +465,13 @@
     const pill = $("preview-urgency-pill");
     if (sch.urgency_tier === "standard") {
       pill.className = "pill pill-forest";
-      pill.textContent = "Standard Lead Time";
+      pill.textContent = "Standard lead time";
     } else if (sch.urgency_tier === "express") {
       pill.className = "pill pill-express";
-      pill.textContent = "Express Rush Production";
+      pill.textContent = "Express rush production";
     } else {
       pill.className = "pill pill-error";
-      pill.textContent = "Lead Time Unfeasible";
+      pill.textContent = "Lead time unfeasible";
     }
 
     // Visual Swatch Book Preview
@@ -584,7 +584,7 @@
             <span class="book-title-emboss ${embossClass}">${title}</span>
             <div class="book-badges">${tags.join("")}</div>
           </div>
-          <div class="swatch-mosaic">
+          <div class="swatch-mosaic ${state.bindingType === "waterfall" ? "waterfall" : ""}">
             ${tiles.length ? tiles.join("") : `<span class="muted">Add materials to populate swatch book</span>`}
           </div>
         </div>
@@ -807,7 +807,7 @@
 
       status.className = "sandbox-status alert-ok";
       status.textContent =
-        "Live override applied! Switch to '1. Configurator & Quote' to see updated validation and pricing with zero code changes.";
+        "Live override applied. Open Configurator to inspect updated validation and quote totals with zero code changes.";
       status.classList.remove("hidden");
     } catch (err) {
       status.className = "sandbox-status alert-err";
