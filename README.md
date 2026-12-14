@@ -1,6 +1,8 @@
 # Pike Textiles CPQ — Digital Decision Support Prototype
 
 **University of Suffolk × Pike Textiles KTP Technical Assessment**  
+**[Live Deployed App](https://pike-textiles-cpq.vercel.app)** · **[GitHub Repository](https://github.com/Dash3210/pike-textiles-cpq)**
+
 A web-based Configure-Price-Quote (CPQ) application for bespoke upholstery swatch sample books (three-piece furniture suites), built with **strict separation** between Business Rules, Costing & Pricing Data, and the UI Presentation Layer.
 
 ![Pike Textiles CPQ Live Application](docs/diagrams/app_screenshot.png)
