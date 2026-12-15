@@ -51,6 +51,12 @@ In full accordance with the assessment guidelines, I explicitly disclose that I 
 > 8. Mandatory AI Disclosure (`docs/04_AI_DISCLOSURE_AND_PROMPTS.md`): Explicitly disclose Antigravity (Google DeepMind), include all verbatim prompts used, and document human design decisions, assumptions, and verification.
 > 9. Final Submission Bundle (`Daksh_Shah_Pike_Textiles_KTP_CPQ.zip`): Clean source code, `docs/`, `tests/`, `README.md`, and `dist/PikeTextilesCPQ.exe` (excluding `.venv`, `__pycache__`, `.git`, `build/`), verified by extracting and running cleanly.
 
+### Follow-Up Prompts Used
+2. **UI Polish & Mobile Hardening:**
+   > Apply UI craft-floor polish, GPU-only motion, and mobile responsiveness hardening to the Pike Textiles CPQ frontend without introducing any hardcoded pricing math or rule thresholds.
+3. **Production Deployment & Pre-Submission Audit:**
+   > Audit the repository, documentation, automated test suite, and submission ZIP archive; deploy the application live to Vercel (`https://pike-textiles-cpq.vercel.app`) and verify `/`, `/api/health`, `/api/meta`, and `/api/quote` end-to-end.
+
 ---
 
 ## 3. Key Human Design Decisions & Domain Assumptions
