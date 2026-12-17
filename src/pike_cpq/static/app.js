@@ -149,14 +149,16 @@
 
   function renderSwatchSizes() {
     const container = $("swatch-sizes-container");
+    const costing = getActiveCosting();
     container.innerHTML = "";
     state.meta.swatch_sizes.forEach((sz) => {
+      const liveSz = costing?.swatch_sizes?.[sz.id] || sz;
       const el = document.createElement("div");
       el.className = `radio-card ${state.swatchSize === sz.id ? "selected" : ""}`;
       el.dataset.sizeId = sz.id;
       el.innerHTML = `
-        <span class="radio-card-title">${sz.label}</span>
-        <span class="radio-card-sub">Area factor: ${sz.area_multiplier}&times;</span>
+        <span class="radio-card-title">${liveSz.label ?? sz.label}</span>
+        <span class="radio-card-sub">Area factor: ${liveSz.area_multiplier ?? sz.area_multiplier}&times;</span>
       `;
       el.addEventListener("click", () => {
         state.swatchSize = sz.id;
@@ -170,15 +172,18 @@
   function renderBindings() {
     const container = $("bindings-container");
     const rules = getActiveRules();
+    const costing = getActiveCosting();
     container.innerHTML = "";
     state.meta.bindings.forEach((b) => {
       const liveMax = rules?.binding_rules?.[b.id]?.max_swatches ?? b.max_swatches;
+      const liveCost = costing?.bindings?.[b.id]?.unit_material_cost_gbp ?? b.unit_material_cost_gbp;
+      const liveLabel = rules?.binding_rules?.[b.id]?.label ?? b.label;
       const el = document.createElement("div");
       el.className = `radio-card ${state.bindingType === b.id ? "selected" : ""}`;
       el.dataset.bindingId = b.id;
       el.innerHTML = `
-        <span class="radio-card-title">${b.label}</span>
-        <span class="radio-card-sub">Max ${liveMax} swatches &middot; ${formatMoney(b.unit_material_cost_gbp, state.meta.currency_symbol)}/book</span>
+        <span class="radio-card-title">${liveLabel}</span>
+        <span class="radio-card-sub">Max ${liveMax} swatches &middot; ${formatMoney(liveCost, state.meta.currency_symbol)}/book</span>
       `;
       el.addEventListener("click", () => {
         state.bindingType = b.id;
@@ -191,8 +196,10 @@
 
   function renderExtras() {
     const container = $("extras-container");
+    const costing = getActiveCosting();
     container.innerHTML = "";
     state.meta.additional_requirements.forEach((req) => {
+      const liveReq = costing?.additional_requirements?.[req.id] || req;
       const checked = Boolean(state.additionalRequirements[req.id]);
       const label = document.createElement("label");
       label.className = `extra-item ${checked ? "selected" : ""}`;
@@ -200,11 +207,11 @@
         <div class="extra-left">
           <input type="checkbox" data-extra="${req.id}" ${checked ? "checked" : ""} />
           <div>
-            <div class="radio-card-title">${req.label}</div>
-            <div class="radio-card-sub">Setup ${formatMoney(req.setup_cost_gbp)} + ${formatMoney(req.unit_cost_gbp)}/book</div>
+            <div class="radio-card-title">${liveReq.label ?? req.label}</div>
+            <div class="radio-card-sub">Setup ${formatMoney(liveReq.setup_cost_gbp ?? req.setup_cost_gbp)} + ${formatMoney(liveReq.unit_cost_gbp ?? req.unit_cost_gbp)}/book</div>
           </div>
         </div>
-        <span class="pill pill-muted">+${(req.complexity_weight * 100).toFixed(0)}% complexity</span>
+        <span class="pill pill-muted">+${((liveReq.complexity_weight ?? req.complexity_weight) * 100).toFixed(0)}% complexity</span>
       `;
       label.querySelector("input").addEventListener("change", (ev) => {
         state.additionalRequirements[req.id] = ev.target.checked;
@@ -217,16 +224,21 @@
 
   function renderShippingZones() {
     const select = $("shipping-zone");
+    const prevVal = select.value;
+    const costing = getActiveCosting();
     select.innerHTML = "";
     state.meta.shipping_zones.forEach((z) => {
+      const liveZ = costing?.shipping?.zones?.[z.id] || z;
       const opt = document.createElement("option");
       opt.value = z.id;
-      const freeNote = z.free_shipping_threshold_gbp
-        ? ` (Free ≥ ${formatMoney(z.free_shipping_threshold_gbp)} std)`
+      const threshold = liveZ.free_shipping_threshold_gbp;
+      const freeNote = threshold
+        ? ` (Free ≥ ${formatMoney(threshold)} std)`
         : "";
-      opt.textContent = `${z.label}${freeNote}`;
+      opt.textContent = `${liveZ.label ?? z.label}${freeNote}`;
       select.appendChild(opt);
     });
+    if (prevVal) select.value = prevVal;
   }
 
   function bindEvents() {
@@ -801,8 +813,11 @@
       state.rulesOverride = parsedRules;
       state.costingOverride = parsedCosting;
 
-      renderMaterialsGrid();
-      renderBindings();
+      const mg = parsedRules?.margin_guardrails || state.meta.margin_guardrails;
+      $("margin-guardrail-note").textContent =
+        `Floor: ${mg.min_margin_pct}% · Manager approval below ${mg.manager_approval_below_pct}% · Cap: ${mg.max_margin_pct}%`;
+
+      renderStaticControls();
       await requestQuote();
 
       status.className = "sandbox-status alert-ok";
@@ -822,8 +837,10 @@
     $("rules-json-editor").value = JSON.stringify(state.defaultRules, null, 2);
     $("costing-json-editor").value = JSON.stringify(state.defaultCosting, null, 2);
     $("sandbox-status").classList.add("hidden");
-    renderMaterialsGrid();
-    renderBindings();
+    const mg = state.meta.margin_guardrails;
+    $("margin-guardrail-note").textContent =
+      `Floor: ${mg.min_margin_pct}% · Manager approval below ${mg.manager_approval_below_pct}% · Cap: ${mg.max_margin_pct}%`;
+    renderStaticControls();
     await requestQuote();
   }
 
